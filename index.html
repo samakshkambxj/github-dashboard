@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GitHub Developer Dashboard for samakshkambxj - Real-time statistics, repositories, and activity">
+  <title>Samaksh Kamboj - GitHub Developer Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-content">
+        <a href="#" class="logo">SAMAKSH<span class="logo-accent">.DEV</span></a>
+        <div class="nav-links">
+          <a href="#overview">Overview</a>
+          <a href="#repositories">Repositories</a>
+          <a href="#activity">Activity</a>
+          <a href="https://github.com/samakshkambxj" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero / Profile Section -->
+    <section id="overview" class="hero-section">
+      <div class="profile-card card">
+        <div class="profile-header">
+          <img id="profile-avatar" class="avatar skeleton" src="" alt="GitHub avatar">
+          <div class="profile-info">
+            <div class="eyebrow">DEVELOPER DASHBOARD</div>
+            <h1 id="profile-name" class="profile-name">Loading...</h1>
+            <div id="profile-username" class="username">@samakshkambxj</div>
+          </div>
+        </div>
+        <p id="profile-bio" class="bio skeleton-text">Loading profile information...</p>
+        <div class="profile-actions">
+          <a href="https://github.com/samakshkambxj" target="_blank" rel="noopener" class="btn btn-primary">View GitHub ↗</a>
+          <a href="#repositories" class="btn btn-secondary">Explore Projects</a>
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="stats-grid">
+        <div class="stat-card card">
+          <div class="stat-label">Public Repositories</div>
+          <div id="stat-repos" class="stat-value skeleton-text">--</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-label">Followers</div>
+          <div id="stat-followers" class="stat-value skeleton-text">--</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-label">Total Stars</div>
+          <div id="stat-stars" class="stat-value skeleton-text">--</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-label">Total Forks</div>
+          <div id="stat-forks" class="stat-value skeleton-text">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer Identity -->
+    <section class="identity-section card">
+      <h2 class="section-title">Tech Stack & Interests</h2>
+      <div class="identity-grid">
+        <div class="identity-category">
+          <div class="category-title">ANDROID</div>
+          <div class="category-tags">
+            <span class="tag">AOSP</span>
+            <span class="tag">ROM Development</span>
+            <span class="tag">Kernels</span>
+          </div>
+        </div>
+        <div class="identity-category">
+          <div class="category-title">LINUX</div>
+          <div class="category-tags">
+            <span class="tag">Arch</span>
+            <span class="tag">Hyprland</span>
+            <span class="tag">Shell</span>
+          </div>
+        </div>
+        <div class="identity-category">
+          <div class="category-title">WEB</div>
+          <div class="category-tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Tailwind</span>
+          </div>
+        </div>
+        <div class="identity-category">
+          <div class="category-title">SYSTEMS</div>
+          <div class="category-tags">
+            <span class="tag">C/C++</span>
+            <span class="tag">Git</span>
+            <span class="tag">Docker</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repository Section -->
+    <section id="repositories" class="repositories-section card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Featured Repositories</h2>
+          <div id="repo-count" class="section-subtitle">Loading...</div>
+        </div>
+        <div class="repo-controls">
+          <input type="search" id="repo-search" class="search-input" placeholder="Search repositories..." aria-label="Search repositories">
+          <select id="repo-sort" class="sort-select" aria-label="Sort repositories">
+            <option value="updated">Recently Updated</option>
+            <option value="stars">Most Stars</option>
+            <option value="name">Alphabetical</option>
+          </select>
+        </div>
+      </div>
+      <div id="repo-grid" class="repo-grid">
+        <!-- Repositories will be dynamically loaded here -->
+        <div class="loading-state">Loading repositories...</div>
+      </div>
+      <div id="repo-empty" class="empty-state" style="display: none;">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-text">No repositories found</div>
+        <div class="empty-subtext">Try adjusting your search</div>
+      </div>
+    </section>
+
+    <!-- Languages & Activity Row -->
+    <div class="two-column-section">
+      <!-- Top Languages -->
+      <section class="languages-section card">
+        <div class="section-header">
+          <h2 class="section-title">Top Languages</h2>
+          <div class="section-subtitle">by repository count</div>
+        </div>
+        <div id="languages-bars" class="languages-bars">
+          <div class="loading-state">Calculating...</div>
+        </div>
+      </section>
+
+      <!-- Contribution Activity -->
+      <section id="activity" class="contributions-section card">
+        <div class="section-header">
+          <h2 class="section-title">Contribution Activity</h2>
+          <div class="activity-status">
+            <span class="status-dot"></span>
+            <span>52 weeks</span>
+          </div>
+        </div>
+        <div id="contributions-grid" class="contributions-grid">
+          <!-- Contribution grid will be generated here -->
+        </div>
+        <div class="contributions-note">
+          Note: Contribution data requires authentication. This displays a representative visualization.
+        </div>
+      </section>
+    </div>
+
+    <!-- Recent Activity -->
+    <section class="recent-activity-section card">
+      <div class="section-header">
+        <h2 class="section-title">Recent Activity</h2>
+        <div class="section-subtitle">Public GitHub events</div>
+      </div>
+      <div id="activity-list" class="activity-list">
+        <div class="loading-state">Loading activity...</div>
+      </div>
+    </section>
+
+    <!-- Terminal Component -->
+    <section class="terminal-section card">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+        </div>
+        <div class="terminal-title">terminal</div>
+      </div>
+      <div class="terminal-body">
+        <div id="terminal-output" class="terminal-output">
+          <div class="terminal-line">
+            <span class="terminal-prompt">$</span>
+            <span class="terminal-text">welcome to samaksh.dev</span>
+          </div>
+          <div class="terminal-line">
+            <span class="terminal-text">Type 'help' for available commands</span>
+          </div>
+        </div>
+        <div class="terminal-input-line">
+          <span class="terminal-prompt">$</span>
+          <input type="text" id="terminal-input" class="terminal-input" placeholder="enter command..." autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-text">Built by Samaksh</div>
+        <div class="footer-links">
+          <a href="https://github.com/samakshkambxj" target="_blank" rel="noopener">GitHub</a>
+          <span class="footer-separator">·</span>
+          <a href="mailto:samaksh@example.com">Email</a>
+        </div>
+        <div class="footer-text">© 2026 Samaksh Kamboj</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
